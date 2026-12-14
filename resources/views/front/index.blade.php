@@ -19,7 +19,7 @@
             <!--Slider-->
             <div class="relative group overflow-hidden rounded-2xl sm:rounded-3xl lg:rounded-[2.5rem]">
 
-                <div class="swiper mainHeroSwiper h-full min-h-[300px] sm:min-h-[400px] lg:min-h-[500px]" >
+                <div class="swiper mainHeroSwiper h-full min-h-[320px] sm:min-h-[400px] lg:min-h-[500px]" >
                     <div class="swiper-wrapper" >
                         @foreach($sliders as $slider)
                             <div class="swiper-slide relative">

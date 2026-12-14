@@ -58,6 +58,7 @@ Route::prefix('/admin')->middleware('auth')->group(function(){
          Route::get('/edit/{mega_category}', [AdminCategoryController::class,'megaCategoryEdit'])->name('admin.mega-category.edit');
          Route::post('/update/{mega_category}', [AdminCategoryController::class,'megaCategoryUpdate'])->name('admin.mega-category.update');
          Route::delete('/delete/{mega_category}', [AdminCategoryController::class,'megaCategoryDelete'])->name('admin.mega-category.delete');
+         Route::post('/toggle-active/{mega_category}', [AdminCategoryController::class,'megaCategoryToggleActive'])->name('admin.mega-category.toggle-active');
       });
       Route::prefix('/super-category')->group(function(){
          Route::get('/index/{mega_category}', [AdminCategoryController::class,'superCategoryIndex'])->name('admin.super-category.index');
@@ -66,6 +67,7 @@ Route::prefix('/admin')->middleware('auth')->group(function(){
          Route::post('/store', [AdminCategoryController::class,'superCategoryStore'])->name('admin.super-category.store');
          Route::post('/update/{super_category}', [AdminCategoryController::class,'superCategoryUpdate'])->name('admin.super-category.update');
          Route::delete('/delete/{super_category}', [AdminCategoryController::class,'superCategoryDelete'])->name('admin.super-category.delete');
+         Route::post('/toggle-active/{super_category}', [AdminCategoryController::class,'superCategoryToggleActive'])->name('admin.super-category.toggle-active');
       });
       Route::prefix('/primary-category')->group(function(){
           Route::get('/index/{super_category}', [AdminCategoryController::class,'primaryCategoryIndex'])->name('admin.primary-category.index');
@@ -74,6 +76,7 @@ Route::prefix('/admin')->middleware('auth')->group(function(){
           Route::get('/edit/{category}', [AdminCategoryController::class,'primaryCategoryEdit'])->name('admin.primary-category.edit');
           Route::post('/update/{category}', [AdminCategoryController::class,'primaryCategoryUpdate'])->name('admin.primary-category.update');
           Route::delete('/delete/{category}', [AdminCategoryController::class,'primaryCategoryDelete'])->name('admin.primary-category.delete');
+          Route::post('/toggle-active/{category}', [AdminCategoryController::class,'primaryCategoryToggleActive'])->name('admin.primary-category.toggle-active');
       });
       Route::prefix('/product')->group(function(){
          Route::get('/index/{category}', [AdminCategoryController::class,'categoryProductIndex'])->name('admin.category.product.index');
@@ -86,6 +89,7 @@ Route::prefix('/admin')->middleware('auth')->group(function(){
          Route::get('/edit/{product}', [AdminProductController::class,'edit'])->name('admin.product.edit');
          Route::put('/update/{product}', [AdminProductController::class,'update'])->name('admin.product.update');
          Route::delete('/delete/{product}', [AdminProductController::class,'delete'])->name('admin.product.delete');
+         Route::post('/toggle-active/{product}', [AdminProductController::class,'toggleActive'])->name('admin.product.toggle-active');
 
          Route::get('/excel/create', [AdminProductController::class,'excelCreate'])->name('admin.product.excel.create');
          Route::post('/excel/import', [AdminProductController::class,'excelImport'])->name('admin.product.excel.import');

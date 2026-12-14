@@ -11,10 +11,24 @@ class MegaCategory extends Model
 
     protected $fillable=[
         'name',
+        'is_active',
+    ];
+
+    protected $casts = [
+        'is_active' => 'boolean',
     ];
 
     public function superCategories(){
         return $this->hasMany(SuperCategory::class);
+    }
+
+    public function setActiveStatus(bool $active): void
+    {
+        $this->update(['is_active' => $active]);
+
+        $this->superCategories()->each(function ($superCategory) use ($active) {
+            $superCategory->setActiveStatus($active);
+        });
     }
 
     protected static function booted()

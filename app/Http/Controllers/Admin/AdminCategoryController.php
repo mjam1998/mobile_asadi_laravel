@@ -50,6 +50,12 @@ class AdminCategoryController extends Controller
         $megaCategory->delete();
         return redirect()->route('admin.mega-category.index')->with('success','دسته بندی با موفقیت حذف شد.');
     }
+    public function megaCategoryToggleActive(MegaCategory $megaCategory)
+    {
+        $megaCategory->setActiveStatus(! $megaCategory->is_active);
+        $status = $megaCategory->is_active ? 'فعال' : 'غیرفعال';
+        return redirect()->route('admin.mega-category.index')->with('success', "دسته بندی و تمام زیرمجموعه‌های آن با موفقیت {$status} شد.");
+    }
     public function superCategoryIndex(MegaCategory $megaCategory){
         return view('admin.category.super-category.index', compact('megaCategory'));
     }
@@ -90,6 +96,11 @@ class AdminCategoryController extends Controller
     public function superCategoryDelete(SuperCategory $superCategory){
         $superCategory->delete();
         return back()->with('success','دسته بندی با موفقیت حذف شد.');
+    }
+    public function superCategoryToggleActive(SuperCategory $superCategory){
+        $superCategory->setActiveStatus(! $superCategory->is_active);
+        $status = $superCategory->is_active ? 'فعال' : 'غیرفعال';
+        return back()->with('success', "دسته بندی و تمام زیرمجموعه‌های آن با موفقیت {$status} شد.");
     }
     public function primaryCategoryIndex(SuperCategory $superCategory)
     {
@@ -200,6 +211,11 @@ class AdminCategoryController extends Controller
         $category->delete();
         return back()->with('success','دسته بندی با موفقیت حذف شد.');
 
+    }
+    public function primaryCategoryToggleActive(Category $category){
+        $category->setActiveStatus(! $category->is_active);
+        $status = $category->is_active ? 'فعال' : 'غیرفعال';
+        return back()->with('success', "دسته بندی و تمام محصولات آن با موفقیت {$status} شد.");
     }
     public function categoryProductIndex(Category $category)
     {

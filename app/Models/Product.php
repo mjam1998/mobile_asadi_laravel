@@ -25,11 +25,13 @@ class Product extends Model
       'image',
       'image_alt',
       'image_title',
-        'has_sub_product'
+        'has_sub_product',
+        'is_active',
     ];
 
     protected $casts = [
         'has_sub_product' => 'boolean',
+        'is_active' => 'boolean',
     ];
 
     public function category(){
@@ -46,6 +48,12 @@ class Product extends Model
     {
         return $this->hasMany(SubProduct::class);
     }
+
+    public function setActiveStatus(bool $active): void
+    {
+        $this->update(['is_active' => $active]);
+    }
+
     protected static function booted()
     {
         static::deleting(function ($product) {

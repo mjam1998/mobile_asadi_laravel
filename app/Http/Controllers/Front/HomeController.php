@@ -24,7 +24,15 @@ class HomeController extends Controller
     public function index()
     {
         $sliders=Banner::query()->where('type',BannerType::Slider)->get();
-         $superCategories=SuperCategory::all();
+         $superCategories=SuperCategory::query()
+             ->where('is_active', true)
+             ->whereHas('megaCategory', function ($query) {
+                 $query->where('is_active', true);
+             })
+             ->with(['categories' => function ($query) {
+                 $query->where('is_active', true);
+             }])
+             ->get();
          $discountBanner=Banner::query()->where('type',BannerType::DiscountBanner)->first();
          $blogs=Blog::query()->take(8)->orderByDesc('created_at')->get();
          $banner1=Banner::query()->where('type',BannerType::BannerOne)->first();
@@ -85,6 +93,10 @@ class HomeController extends Controller
         $categoryId = $request->get('category');
 
         $query = Product::query()
+            ->where('products.is_active', true)
+            ->whereHas('category', function ($query) {
+                $query->where('is_active', true);
+            })
             ->leftJoin('sub_products', function($join) {
                 $join->on('products.id', '=', 'sub_products.product_id')
                     ->whereNull('sub_products.deleted_at');
@@ -118,20 +130,34 @@ class HomeController extends Controller
 
         $products = $query->paginate(12);
 
-        $categories = Category::all();
+        $categories = Category::query()->where('is_active', true)->get();
 
         return view('front.search', compact('products', 'categories'));
     }
 
 
     public function category($slug){
-        $category = Category::query()->where('slug', $slug)->first();
+        $category = Category::query()
+            ->where('slug', $slug)
+            ->where('is_active', true)
+            ->whereHas('superCategory', function ($query) {
+                $query->where('is_active', true)
+                    ->whereHas('megaCategory', function ($query) {
+                        $query->where('is_active', true);
+                    });
+            })
+            ->first();
+
+        if (! $category) {
+            abort(404);
+        }
 
         // دریافت پارامتر مرتب‌سازی
         $sort = request('sort', 'newest');
         $search = request('search');
         // شروع query
         $query = $category->products()
+            ->where('products.is_active', true)
             ->leftJoin('sub_products', function($join) {
                 $join->on('products.id', '=', 'sub_products.product_id');
             })
@@ -215,7 +241,16 @@ class HomeController extends Controller
             'category',
             'subProducts',
             'comments'
-        ])->where('slug', $slug)->first();
+        ])->where('slug', $slug)
+            ->where('is_active', true)
+            ->whereHas('category', function ($query) {
+                $query->where('is_active', true);
+            })
+            ->first();
+
+        if (! $product) {
+            abort(404);
+        }
          $approvedComments = $product->comments()->where('status',CommentStatus::Accepted)->orderByDesc('created_at')->paginate(5);
         // انتخاب اولین sub-product به عنوان پیش‌فرض (اگر وجود داشته باشد)
         $selectedSubProduct = $product->subProducts->first();
@@ -282,7 +317,14 @@ class HomeController extends Controller
                 ->withErrors($validator)
                 ->withInput();
         }
-        $product = Product::query()->where('slug', $slug)->first();
+        $product = Product::query()
+            ->where('slug', $slug)
+            ->where('is_active', true)
+            ->first();
+
+        if (! $product) {
+            abort(404);
+        }
 
         Comment::create([
 

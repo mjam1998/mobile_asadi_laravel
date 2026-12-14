@@ -272,7 +272,15 @@
                                 <ul class="flex flex-col">
                                     <!--Digital goods-->
                                     @php
-                                    $megaCategories=\App\Models\MegaCategory::all();
+                                    $megaCategories=\App\Models\MegaCategory::query()
+                                        ->where('is_active', true)
+                                        ->with(['superCategories' => function ($query) {
+                                            $query->where('is_active', true)
+                                                ->with(['categories' => function ($query) {
+                                                    $query->where('is_active', true);
+                                                }]);
+                                        }])
+                                        ->get();
                                      @endphp
                                     @foreach($megaCategories as $index => $megaCategory)
                                         <li class="mega-tab-item {{ $index === 0 ? 'active' : '' }} group/tab"

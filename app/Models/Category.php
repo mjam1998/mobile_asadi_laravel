@@ -20,9 +20,15 @@ class Category extends Model
         'image',
         'image_alt',
         'image_title',
-        'is_list'
+        'is_list',
+        'is_active',
 
     ];
+
+    protected $casts = [
+        'is_active' => 'boolean',
+    ];
+
     public function superCategory(){
         return $this->belongsTo(SuperCategory::class);
     }
@@ -30,6 +36,16 @@ class Category extends Model
     {
         return $this->hasMany(Product::class);
     }
+
+    public function setActiveStatus(bool $active): void
+    {
+        $this->update(['is_active' => $active]);
+
+        $this->products()->each(function ($product) use ($active) {
+            $product->setActiveStatus($active);
+        });
+    }
+
     protected static function booted()
     {
         static::deleting(function ($category) {

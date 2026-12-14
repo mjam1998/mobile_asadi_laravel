@@ -26,6 +26,7 @@
                 <th class="text-center">اسلاگ</th>
                 <th class="text-center">کد</th>
                 <th class="text-center">دسته بندی</th>
+                <th class="text-center">وضعیت</th>
                 <th class="text-center">عملیات</th>
             </tr>
             </thead>
@@ -42,6 +43,13 @@
                     <td class="text-center">{{ $product->code }}</td>
                     <td title="{{ $product->category->name }}">
                         {{ \Illuminate\Support\Str::limit( $product->category->name, 20) }}
+                    </td>
+                    <td class="text-center">
+                        @if($product->is_active)
+                            <span class="badge bg-success">فعال</span>
+                        @else
+                            <span class="badge bg-secondary">غیرفعال</span>
+                        @endif
                     </td>
                     <td class="text">
                         <div class="dropdown position-static">
@@ -61,6 +69,21 @@
                                     <a href="{{route('admin.product.comment.list',['product'=>$product])}}" class="dropdown-item" >
                                         <i class="bi bi-chat me-2"></i> کامنت ها
                                     </a>
+                                </li>
+
+                                <li>
+                                    <a class="dropdown-item {{ $product->is_active ? 'text-warning' : 'text-success' }}"
+                                       href="#"
+                                       onclick="toggleActiveStatus('{{ route('admin.product.toggle-active', ['product'=>$product]) }}', 'toggle-active-form-{{ $product->id }}', {{ $product->is_active ? 'true' : 'false' }})">
+                                        <i class="bi {{ $product->is_active ? 'bi-pause-circle' : 'bi-play-circle' }} me-2"></i>
+                                        {{ $product->is_active ? 'غیرفعال کردن' : 'فعال کردن' }}
+                                    </a>
+                                    <form id="toggle-active-form-{{ $product->id }}"
+                                          action="{{ route('admin.product.toggle-active', ['product'=>$product]) }}"
+                                          method="POST"
+                                          style="display:none;">
+                                        @csrf
+                                    </form>
                                 </li>
 
                                 <li>
@@ -84,7 +107,7 @@
                 </tr>
             @empty
                 <tr>
-                    <td colspan="4" class="text-center text-muted">
+                    <td colspan="6" class="text-center text-muted">
                          محصول یافت نشد
                     </td>
                 </tr>
@@ -110,6 +133,27 @@
                 confirmButtonColor: '#d33',
                 cancelButtonColor: '#3085d6',
                 confirmButtonText: 'بله، حذف شود',
+                cancelButtonText: 'خیر'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    const form = document.getElementById(formId);
+                    form.action = url;
+                    form.submit();
+                }
+            });
+        }
+
+        function toggleActiveStatus(url, formId, isActive) {
+            Swal.fire({
+                title: isActive ? 'غیرفعال کردن محصول؟' : 'فعال کردن محصول؟',
+                text: isActive
+                    ? 'با غیرفعال کردن این محصول، نمایش و امکان خرید آن در سایت غیرفعال می‌شود.'
+                    : 'با فعال کردن این محصول، نمایش و امکان خرید آن در سایت فعال می‌شود.',
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonColor: isActive ? '#d33' : '#0e9f6e',
+                cancelButtonColor: '#3085d6',
+                confirmButtonText: isActive ? 'بله، غیرفعال شود' : 'بله، فعال شود',
                 cancelButtonText: 'خیر'
             }).then((result) => {
                 if (result.isConfirmed) {

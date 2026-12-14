@@ -26,6 +26,7 @@
 
                 <th class="text-center">نام</th>
                 <th class="text-center">اسلاگ</th>
+                <th class="text-center">وضعیت</th>
                 <th class="text-center">عملیات</th>
             </tr>
             </thead>
@@ -38,6 +39,13 @@
                         {{ \Illuminate\Support\Str::limit( $category->name, 25) }}
                     </td>
                     <td class="text-center">{{ $category->slug }}</td>
+                    <td class="text-center">
+                        @if($category->is_active)
+                            <span class="badge bg-success">فعال</span>
+                        @else
+                            <span class="badge bg-secondary">غیرفعال</span>
+                        @endif
+                    </td>
                     <td class="text">
                         <div class="dropdown position-static">
                             <button class="btn btn-sm btn-light" type="button" data-bs-toggle="dropdown" data-bs-boundary="viewport">
@@ -56,6 +64,21 @@
                                     <a href="{{route('admin.category.product.index',['category'=>$category])}}" class="dropdown-item" >
                                         <i class="bi bi-box-seam"></i>  محصولات دسته بندی
                                     </a>
+                                </li>
+
+                                <li>
+                                    <a class="dropdown-item {{ $category->is_active ? 'text-warning' : 'text-success' }}"
+                                       href="#"
+                                       onclick="toggleActiveStatus('{{ route('admin.primary-category.toggle-active', ['category'=>$category]) }}', 'toggle-active-form-{{ $category->id }}', {{ $category->is_active ? 'true' : 'false' }})">
+                                        <i class="bi {{ $category->is_active ? 'bi-pause-circle' : 'bi-play-circle' }} me-2"></i>
+                                        {{ $category->is_active ? 'غیرفعال کردن' : 'فعال کردن' }}
+                                    </a>
+                                    <form id="toggle-active-form-{{ $category->id }}"
+                                          action="{{ route('admin.primary-category.toggle-active', ['category'=>$category]) }}"
+                                          method="POST"
+                                          style="display:none;">
+                                        @csrf
+                                    </form>
                                 </li>
 
                                 <li>
@@ -79,7 +102,7 @@
                 </tr>
             @empty
                 <tr>
-                    <td colspan="4" class="text-center text-muted">
+                    <td colspan="5" class="text-center text-muted">
                         دسته بندی یافت نشد
                     </td>
                 </tr>
@@ -105,6 +128,27 @@
                 confirmButtonColor: '#d33',
                 cancelButtonColor: '#3085d6',
                 confirmButtonText: 'بله، حذف شود',
+                cancelButtonText: 'خیر'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    const form = document.getElementById(formId);
+                    form.action = url;
+                    form.submit();
+                }
+            });
+        }
+
+        function toggleActiveStatus(url, formId, isActive) {
+            Swal.fire({
+                title: isActive ? 'غیرفعال کردن دسته بندی؟' : 'فعال کردن دسته بندی؟',
+                text: isActive
+                    ? 'با غیرفعال کردن این دسته بندی، تمام دسته بندی‌های زیرمجموعه و محصولات آن نیز غیرفعال می‌شوند.'
+                    : 'با فعال کردن این دسته بندی، تمام دسته بندی‌های زیرمجموعه و محصولات آن نیز فعال می‌شوند.',
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonColor: isActive ? '#d33' : '#0e9f6e',
+                cancelButtonColor: '#3085d6',
+                confirmButtonText: isActive ? 'بله، غیرفعال شود' : 'بله، فعال شود',
                 cancelButtonText: 'خیر'
             }).then((result) => {
                 if (result.isConfirmed) {

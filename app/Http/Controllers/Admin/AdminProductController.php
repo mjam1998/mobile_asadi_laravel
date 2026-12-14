@@ -182,6 +182,12 @@ class AdminProductController extends Controller
         $product->delete();
         return back()->with('success',' محصول با موفقیت حذف شد.');
     }
+    public function toggleActive(Product $product)
+    {
+        $product->setActiveStatus(! $product->is_active);
+        $status = $product->is_active ? 'فعال' : 'غیرفعال';
+        return back()->with('success', "محصول با موفقیت {$status} شد.");
+    }
     public function excelCreate()
     {
         return view('admin.product.create-excel');

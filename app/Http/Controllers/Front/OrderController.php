@@ -40,6 +40,13 @@ class OrderController extends Controller
                     $subProduct = SubProduct::findOrFail($subProductId);
                     $product = $subProduct->product;
 
+                    if (! $product->is_active || ! optional($product->category)->is_active) {
+                        return response()->json([
+                            'status' => 'error',
+                            'message' => 'این محصول در حال حاضر غیرفعال است و امکان خرید آن وجود ندارد.'
+                        ], 422);
+                    }
+
                     $cart[$cartKey] = [
                         'product_id' => $productId,
                         'sub_product_id' => $subProductId,
@@ -55,6 +62,13 @@ class OrderController extends Controller
                     ];
                 } else {
                     $product = Product::findOrFail($productId);
+
+                    if (! $product->is_active || ! optional($product->category)->is_active) {
+                        return response()->json([
+                            'status' => 'error',
+                            'message' => 'این محصول در حال حاضر غیرفعال است و امکان خرید آن وجود ندارد.'
+                        ], 422);
+                    }
 
                     $cart[$cartKey] = [
                         'product_id' => $productId,
@@ -190,6 +204,18 @@ class OrderController extends Controller
     {
         $cart = session()->get('cart', []);
 
+        $activeCart = [];
+        foreach ($cart as $cartKey => $item) {
+            $product = Product::find($item['product_id'] ?? null);
+            if ($product && $product->is_active && optional($product->category)->is_active) {
+                $activeCart[$cartKey] = $item;
+            }
+        }
+        if (count($activeCart) !== count($cart)) {
+            session()->put('cart', $activeCart);
+        }
+        $cart = $activeCart;
+
         $totalPrice = 0;
         $totalDiscount = 0;
 
@@ -285,6 +311,10 @@ class OrderController extends Controller
                     return redirect()->route('cart.view')->with('error', 'برخی محصولات سبد خرید شما دیگر موجود نیستند.');
                 }
 
+                if (! $product->is_active || ! optional($product->category)->is_active) {
+                    return redirect()->route('cart.view')->with('error', 'برخی محصولات سبد خرید شما غیرفعال شده‌اند و امکان خرید آن‌ها وجود ندارد.');
+                }
+
                 $realPrice = $subProduct->price;
                 $realDiscount = $subProduct->discount ?? 0;
                 $realFinalPrice = $realPrice - $realDiscount;
@@ -307,6 +337,10 @@ class OrderController extends Controller
 
                 if (!$product) {
                     return redirect()->route('cart.view')->with('error', 'برخی محصولات سبد خرید شما دیگر موجود نیستند.');
+                }
+
+                if (! $product->is_active || ! optional($product->category)->is_active) {
+                    return redirect()->route('cart.view')->with('error', 'برخی محصولات سبد خرید شما غیرفعال شده‌اند و امکان خرید آن‌ها وجود ندارد.');
                 }
 
                 $realPrice = $product->price;

@@ -11,7 +11,12 @@ class SuperCategory extends Model
 
     protected $fillable = [
         'name',
-        'mega_category_id'
+        'mega_category_id',
+        'is_active',
+    ];
+
+    protected $casts = [
+        'is_active' => 'boolean',
     ];
 
     public function megaCategory(){
@@ -21,6 +26,16 @@ class SuperCategory extends Model
     {
         return $this->hasMany(Category::class);
     }
+
+    public function setActiveStatus(bool $active): void
+    {
+        $this->update(['is_active' => $active]);
+
+        $this->categories()->each(function ($category) use ($active) {
+            $category->setActiveStatus($active);
+        });
+    }
+
     protected static function booted()
     {
         static::deleting(function ($superCategory) {
