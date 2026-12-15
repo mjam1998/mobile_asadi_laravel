@@ -15,6 +15,7 @@ use App\Models\Page;
 use App\Models\Product;
 use App\Models\SuperCategory;
 use App\Models\User;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
@@ -39,6 +40,53 @@ class HomeController extends Controller
          $banner2=Banner::query()->where('type',BannerType::BannerTwo)->first();
          $banner3=Banner::query()->where('type',BannerType::BannerThree)->first();
          $banner4=Banner::query()->where('type',BannerType::BannerFour)->first();
+
+         $goldenProducts = Product::query()
+             ->where('products.is_active', true)
+             ->where('products.is_golden', true)
+             ->whereHas('category', function ($query) {
+                 $query->where('is_active', true);
+             })
+             ->with(['category', 'subProducts'])
+             ->orderByDesc('products.created_at')
+             ->take(12)
+             ->get();
+
+         $amazingProducts = Product::query()
+             ->where('products.is_active', true)
+             ->whereHas('category', function ($query) {
+                 $query->where('is_active', true);
+             })
+             ->where(function ($query) {
+                 $query->where('products.discount', '>', 0)
+                     ->orWhereHas('subProducts', function ($query) {
+                         $query->where('discount', '>', 0);
+                     });
+             })
+             ->with(['category', 'subProducts'])
+             ->orderByDesc('products.created_at')
+             ->take(12)
+             ->get();
+
+         $bestSellers = Product::query()
+             ->where('products.is_active', true)
+             ->whereHas('category', function ($query) {
+                 $query->where('is_active', true);
+             })
+             ->with(['category', 'subProducts'])
+             ->withSum(['orderItems as sold_count' => function ($query) {
+                 $query->whereHas('order', function ($query) {
+                     $query->where('is_paid', true);
+                 });
+             }], 'quantity')
+             ->orderByDesc('sold_count')
+             ->orderByDesc('products.created_at')
+             ->take(12)
+             ->get();
+
+         $goldenEndsAt = Carbon::now()->endOfDay()->getTimestamp() * 1000;
+         $amazingEndsAt = $goldenEndsAt;
+
        return view('front.index',['sliders'=>$sliders,
            'superCategories'=>$superCategories,
            'discountBanner'=>$discountBanner
@@ -46,7 +94,12 @@ class HomeController extends Controller
            'banner1'=>$banner1,
            'banner2'=>$banner2,
            'banner3'=>$banner3,
-           'banner4'=>$banner4,]);
+           'banner4'=>$banner4,
+           'goldenProducts'=>$goldenProducts,
+           'amazingProducts'=>$amazingProducts,
+           'bestSellers'=>$bestSellers,
+           'goldenEndsAt'=>$goldenEndsAt,
+           'amazingEndsAt'=>$amazingEndsAt,]);
    }
    public function login()
    {
@@ -91,6 +144,7 @@ class HomeController extends Controller
         $q = $request->search;
         $sort = $request->get('sort', 'newest');
         $categoryId = $request->get('category');
+        $onlyGolden = $request->boolean('golden');
 
         $query = Product::query()
             ->where('products.is_active', true)
@@ -115,12 +169,24 @@ class HomeController extends Controller
         if ($categoryId) {
             $query->where('products.category_id', $categoryId);
         }
+        if ($onlyGolden) {
+            $query->where('products.is_golden', true);
+        }
         switch($sort) {
             case 'price_asc':
                 $query->orderBy('final_price', 'asc');
                 break;
             case 'price_desc':
                 $query->orderBy('final_price', 'desc');
+                break;
+            case 'best_selling':
+                $query->withSum(['orderItems as sold_count' => function ($query) {
+                    $query->whereHas('order', function ($query) {
+                        $query->where('is_paid', true);
+                    });
+                }], 'quantity')
+                    ->orderByDesc('sold_count')
+                    ->orderByDesc('products.created_at');
                 break;
             case 'newest':
             default:

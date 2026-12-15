@@ -17,10 +17,12 @@
                         </div>
                     </div>
                     <div>
-                        <h2 class="text-3xl font-black text-gray-900 dark:text-white tracking-tight">محصولات</h2>
+                        <h2 class="text-3xl font-black text-gray-900 dark:text-white tracking-tight">
+                            {{ request('golden') ? 'تایم طلایی' : 'محصولات' }}
+                        </h2>
                         <p class="text-[10px] font-black text-blue-500 uppercase tracking-[0.4em] mt-2 flex items-center gap-2">
                             <span class="w-8 h-[2px] bg-blue-500/30"></span>
-                            Products
+                            {{ request('golden') ? 'Golden Time' : 'Products' }}
                         </p>
                     </div>
                 </div>
@@ -28,6 +30,9 @@
 
             <!-- Filter Section -->
             <form method="GET" action="{{ url()->current() }}" id="filterForm" class="mb-8">
+                @if(request('golden'))
+                    <input type="hidden" name="golden" value="1">
+                @endif
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                     <!-- Search Box -->
                     <div class="relative">
@@ -70,6 +75,7 @@
                             <option value="newest" {{ request('sort') == 'newest' ? 'selected' : '' }}>جدیدترین</option>
                             <option value="price_asc" {{ request('sort') == 'price_asc' ? 'selected' : '' }}>ارزان‌ترین</option>
                             <option value="price_desc" {{ request('sort') == 'price_desc' ? 'selected' : '' }}>گران‌ترین</option>
+                            <option value="best_selling" {{ request('sort') == 'best_selling' ? 'selected' : '' }}>پرفروش‌ترین</option>
                         </select>
                         <div class="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-gray-400 dark:text-gray-500">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -256,7 +262,7 @@
                 <!-- Pagination -->
                 @if($products->hasPages())
                     <div class="mt-12 flex justify-center">
-                        {{ $products->appends(['sort' => request('sort'), 'search' => request('search'), 'category' => request('category')])->links() }}
+                        {{ $products->appends(['sort' => request('sort'), 'search' => request('search'), 'category' => request('category'), 'golden' => request('golden')])->links() }}
                     </div>
                 @endif
                 </div>

@@ -27,11 +27,13 @@ class Product extends Model
       'image_title',
         'has_sub_product',
         'is_active',
+        'is_golden',
     ];
 
     protected $casts = [
         'has_sub_product' => 'boolean',
         'is_active' => 'boolean',
+        'is_golden' => 'boolean',
     ];
 
     public function category(){

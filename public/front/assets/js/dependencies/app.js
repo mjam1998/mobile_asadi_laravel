@@ -2185,19 +2185,20 @@ document.addEventListener("DOMContentLoaded", () => {
 // Category Slider
 const categorySwiper = new Swiper('.categorySwiper', {
     slidesPerView: 1.2,
-    spaceBetween: 16,
+    spaceBetween: 12,
     loop: true,
     navigation: {
         nextEl: '.swiper-cat-next',
         prevEl: '.swiper-cat-prev',
     },
     breakpoints: {
-        480: { slidesPerView: 1.5, spaceBetween: 16 },
-        640: { slidesPerView: 2, spaceBetween: 20 },
-        768: { slidesPerView: 3, spaceBetween: 24 },
-        1024: { slidesPerView: 4, spaceBetween: 24 },
+        480:  { slidesPerView: 2.5, spaceBetween: 12 },
+        640:  { slidesPerView: 3,   spaceBetween: 14 },
+        768:  { slidesPerView: 4,   spaceBetween: 16 },
+        1024: { slidesPerView: 6,   spaceBetween: 16 },
     },
 });
+
 
 // Category Filter
 const filterBtns = document.querySelectorAll('.category-filter-btn');

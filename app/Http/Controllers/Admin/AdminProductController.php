@@ -54,6 +54,7 @@ class AdminProductController extends Controller
             'image' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:5148',
             'image_alt'        => 'nullable|string|max:400',
             'image_title'      => 'nullable|string|max:400',
+            'is_golden'        => 'nullable|boolean',
         ], [
             // پیام‌های فارسی
             'category_id.required' => 'انتخاب دسته‌بندی الزامی است.',
@@ -102,6 +103,7 @@ class AdminProductController extends Controller
             $file->storeAs('product', $filename, 'public');
             $data['image'] = $filename;
         }
+        $data['is_golden'] = $request->boolean('is_golden');
         Product::create($data);
         return redirect()->route('admin.product.index')->with('success',' محصول با موفقیت افزوده شد.');
 
@@ -137,6 +139,7 @@ class AdminProductController extends Controller
             'image'            => 'nullable|image|mimes:jpeg,png,jpg,webp|max:5148',
             'image_alt'        => 'nullable|string|max:400',
             'image_title'      => 'nullable|string|max:400',
+            'is_golden'        => 'nullable|boolean',
         ];
 
         // ✅ اگر SubProduct نداشت → قیمت و موجودی اجباری
@@ -171,6 +174,7 @@ class AdminProductController extends Controller
             $data['image'] = $filename;
         }
 
+        $data['is_golden'] = $request->boolean('is_golden');
         $product->update($data);
 
         return back()->with('success','محصول با موفقیت ویرایش شد.');

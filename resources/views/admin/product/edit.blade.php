@@ -78,6 +78,15 @@
                             <input type="number" class="form-control mt-2" name="discount" value="{{old('discount', $product->discount)}}">
                         </div>
                     </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="control-label">نمایش در تایم طلایی</label>
+                            <div class="form-check mt-3">
+                                <input type="checkbox" class="form-check-input" id="is_golden" name="is_golden" value="1" {{ old('is_golden', $product->is_golden) ? 'checked' : '' }}>
+                                <label class="form-check-label" for="is_golden">این محصول در بخش تایم طلایی صفحه اصلی نمایش داده شود</label>
+                            </div>
+                        </div>
+                    </div>
                     @if(!$product->has_sub_product)
                         <div class="col-md-6">
                             <div class="form-group">
