@@ -6,6 +6,7 @@ namespace App\Http\Controllers\Front;
 
 use App\Enums\BannerType;
 use App\Enums\CommentStatus;
+use App\Enums\ProductCondition;
 use App\Http\Controllers\Controller;
 use App\Models\Banner;
 use App\Models\Blog;
@@ -145,6 +146,7 @@ class HomeController extends Controller
         $sort = $request->get('sort', 'newest');
         $categoryId = $request->get('category');
         $onlyGolden = $request->boolean('golden');
+        $condition = $request->get('condition');
 
         $query = Product::query()
             ->where('products.is_active', true)
@@ -171,6 +173,9 @@ class HomeController extends Controller
         }
         if ($onlyGolden) {
             $query->where('products.is_golden', true);
+        }
+        if ($condition && in_array($condition, ProductCondition::values(), true)) {
+            $query->where('products.condition', $condition);
         }
         switch($sort) {
             case 'price_asc':
@@ -221,6 +226,7 @@ class HomeController extends Controller
         // دریافت پارامتر مرتب‌سازی
         $sort = request('sort', 'newest');
         $search = request('search');
+        $condition = request('condition');
         // شروع query
         $query = $category->products()
             ->where('products.is_active', true)
@@ -237,6 +243,10 @@ class HomeController extends Controller
                     ->orWhere('products.code', 'like', "%{$search}%");
             });
 
+        }
+
+        if ($condition && in_array($condition, ProductCondition::values(), true)) {
+            $query->where('products.condition', $condition);
         }
 
         // اعمال مرتب‌سازی

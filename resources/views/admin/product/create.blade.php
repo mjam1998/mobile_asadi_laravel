@@ -105,6 +105,18 @@
                     </div>
                     <div class="col-md-6">
                         <div class="form-group">
+                            <label class="control-label required">وضعیت محصول</label>
+                            <select class="form-control mt-2" name="condition" required>
+                                @foreach(\App\Enums\ProductCondition::cases() as $condition)
+                                    <option value="{{ $condition->value }}" {{ old('condition', 'new') === $condition->value ? 'selected' : '' }}>
+                                        {{ $condition->label() }}
+                                    </option>
+                                @endforeach
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
                             <label class="control-label required">قیمت(تومان)</label>
                             <input type="number" class="form-control mt-2" name="price" value="{{old('price')}}" required>
                         </div>

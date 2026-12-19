@@ -34,6 +34,9 @@
                     <img src="{{ $item['image'] }}" class="w-12 h-12 rounded-xl object-cover shrink-0" alt="{{ $item['name'] }}">
                     <div class="flex-1 min-w-0">
                         <p class="text-xs font-bold text-gray-800 dark:text-gray-200 line-clamp-2 mb-1">{{ $item['name'] }}</p>
+                        <div class="mb-1">
+                            @include('partials.condition-badge', ['condition' => $item['condition'] ?? null])
+                        </div>
                         <div class="flex items-center justify-between">
                             <span class="text-xs font-black text-blue-600 dark:text-blue-400">
                                 {{ number_format($item['final_price']) }} <span class="font-normal text-gray-400">تومان</span>

@@ -28,12 +28,14 @@ class Product extends Model
         'has_sub_product',
         'is_active',
         'is_golden',
+        'condition',
     ];
 
     protected $casts = [
         'has_sub_product' => 'boolean',
         'is_active' => 'boolean',
         'is_golden' => 'boolean',
+        'condition' => \App\Enums\ProductCondition::class,
     ];
 
     public function category(){

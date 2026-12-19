@@ -38,7 +38,7 @@
 
             <!-- Filter Section -->
             <form method="GET" action="{{ url()->current() }}" id="filterForm" class="mb-8">
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                     <!-- Search Box -->
                     <div class="relative">
                         <input type="text"
@@ -49,6 +49,25 @@
                         <div class="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-gray-400 dark:text-gray-500">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Condition Filter -->
+                    <div class="relative">
+                        <select name="condition"
+                                onchange="document.getElementById('filterForm').submit()"
+                                class="w-full px-5 py-3 pr-12 pl-10 rounded-2xl bg-white dark:bg-gray-800/80 border border-gray-200 dark:border-gray-700 text-sm font-bold text-gray-700 dark:text-gray-200 focus:border-blue-500 dark:focus:border-blue-400 focus:ring-2 focus:ring-blue-500/20 outline-none transition-all appearance-none cursor-pointer shadow-sm hover:shadow-md backdrop-blur-xl">
+                            <option value="">همه وضعیت‌ها</option>
+                            @foreach(\App\Enums\ProductCondition::cases() as $condition)
+                                <option value="{{ $condition->value }}" {{ request('condition') === $condition->value ? 'selected' : '' }}>
+                                    {{ $condition->label() }}
+                                </option>
+                            @endforeach
+                        </select>
+                        <div class="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-gray-400 dark:text-gray-500">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
                             </svg>
                         </div>
                     </div>
@@ -117,6 +136,7 @@
 
                                         {{-- دسته و کد --}}
                                         <div class="flex items-center gap-2 text-xs text-gray-400">
+                                            @include('partials.condition-badge', ['condition' => $product->condition])
                                             <a href="{{ route('category', ['slug' => $product->category->slug]) }}"
                                                class="hover:text-primary">
                                                 {{ $product->category->name }}
@@ -233,6 +253,10 @@
                                         </div>
                                     @endif
                                 </a>
+
+                                <div class="mb-3">
+                                    @include('partials.condition-badge', ['condition' => $product->condition])
+                                </div>
 
                                 <!-- Product Info -->
                                 <div class="flex-1 flex flex-col">
@@ -373,7 +397,7 @@
             <!-- Pagination -->
             @if($products->hasPages())
                 <div class="mt-12 flex justify-center">
-                    {{ $products->appends(['sort' => request('sort'), 'search' => request('search')])->links() }}
+                    {{ $products->appends(['sort' => request('sort'), 'search' => request('search'), 'condition' => request('condition')])->links() }}
                 </div>
             @endif
             <div class="hidden lg:block w-96 shrink-0"><div class="sticky top-24" id="sidebar-cart">

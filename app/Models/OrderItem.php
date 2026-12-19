@@ -13,6 +13,7 @@ class OrderItem extends Model
         'price',
         'discount',
         'quantity',
+        'condition',
     ];
 
     public function product(){

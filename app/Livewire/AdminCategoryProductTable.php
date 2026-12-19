@@ -17,6 +17,7 @@ class AdminCategoryProductTable extends Component
     // input جستجو
     public $searchInput = '';
     public $search = '';
+    public $conditionFilter = '';
     public $categoryId;
     public function mount($categoryId = null)
     {
@@ -26,6 +27,14 @@ class AdminCategoryProductTable extends Component
     public function applySearch()
     {
         $this->search = $this->searchInput;
+        $this->resetPage();
+    }
+
+    public function resetFilters()
+    {
+        $this->searchInput = '';
+        $this->search = '';
+        $this->conditionFilter = '';
         $this->resetPage();
     }
 
@@ -39,6 +48,9 @@ class AdminCategoryProductTable extends Component
                         ->orWhere('slug', 'like', '%' . $this->search . '%')
                          ->orWhere('code', 'like', '%' . $this->search . '%');
                 });
+            })
+            ->when($this->conditionFilter !== '', function ($query) {
+                $query->where('condition', $this->conditionFilter);
             })
             ->latest()
             ->paginate(15);

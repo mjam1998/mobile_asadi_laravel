@@ -33,7 +33,7 @@
                 @if(request('golden'))
                     <input type="hidden" name="golden" value="1">
                 @endif
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
                     <!-- Search Box -->
                     <div class="relative">
                         <input type="text"
@@ -63,6 +63,25 @@
                         <div class="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-gray-400 dark:text-gray-500 category-icon">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Condition Filter -->
+                    <div class="relative">
+                        <select name="condition"
+                                onchange="document.getElementById('filterForm').submit()"
+                                class="w-full px-5 py-3 pr-12 pl-10 rounded-2xl bg-white dark:bg-gray-800/80 border border-gray-200 dark:border-gray-700 text-sm font-bold text-gray-700 dark:text-gray-200 focus:border-blue-500 dark:focus:border-blue-400 focus:ring-2 focus:ring-blue-500/20 outline-none transition-all appearance-none cursor-pointer shadow-sm hover:shadow-md backdrop-blur-xl">
+                            <option value="">همه وضعیت‌ها</option>
+                            @foreach(\App\Enums\ProductCondition::cases() as $condition)
+                                <option value="{{ $condition->value }}" {{ request('condition') === $condition->value ? 'selected' : '' }}>
+                                    {{ $condition->label() }}
+                                </option>
+                            @endforeach
+                        </select>
+                        <div class="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-gray-400 dark:text-gray-500">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
                             </svg>
                         </div>
                     </div>
@@ -138,6 +157,10 @@
                                                 </div>
                                             @endif
                                         </a>
+
+                                        <div class="mb-3">
+                                            @include('partials.condition-badge', ['condition' => $product->condition])
+                                        </div>
 
                                         <!-- Product Info -->
                                         <div class="flex-1 flex flex-col">
@@ -262,7 +285,7 @@
                 <!-- Pagination -->
                 @if($products->hasPages())
                     <div class="mt-12 flex justify-center">
-                        {{ $products->appends(['sort' => request('sort'), 'search' => request('search'), 'category' => request('category'), 'golden' => request('golden')])->links() }}
+                        {{ $products->appends(['sort' => request('sort'), 'search' => request('search'), 'category' => request('category'), 'golden' => request('golden'), 'condition' => request('condition')])->links() }}
                     </div>
                 @endif
                 </div>

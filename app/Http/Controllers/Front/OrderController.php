@@ -58,7 +58,8 @@ class OrderController extends Controller
                         'image' => $product->image
                             ? asset('product/' . $product->image)
                             : asset('category/' . $product->category->image),
-                        'slug' => $product->slug
+                        'slug' => $product->slug,
+                        'condition' => $product->condition?->value,
                     ];
                 } else {
                     $product = Product::findOrFail($productId);
@@ -81,7 +82,8 @@ class OrderController extends Controller
                         'image' => $product->image
                             ? asset('product/' . $product->image)
                             : asset('category/' . $product->category->image),
-                        'slug' => $product->slug
+                        'slug' => $product->slug,
+                        'condition' => $product->condition?->value,
                     ];
                 }
             }
@@ -328,7 +330,8 @@ class OrderController extends Controller
                     'final_price' => $realFinalPrice,
                     'quantity' => $item['quantity'],
                     'image' => $product->image ?? $product->category->image,
-                    'slug' => $product->slug
+                    'slug' => $product->slug,
+                    'condition' => $product->condition?->value,
                 ];
 
             } else {
@@ -356,7 +359,8 @@ class OrderController extends Controller
                     'final_price' => $realFinalPrice,
                     'quantity' => $item['quantity'],
                     'image' => $product->image ?? $product->category->image,
-                    'slug' => $product->slug
+                    'slug' => $product->slug,
+                    'condition' => $product->condition?->value,
                 ];
             }
 
@@ -448,6 +452,7 @@ class OrderController extends Controller
                     'price' => $item['price'],
                     'discount' => $item['discount'],
                     'quantity' => $item['quantity'],
+                    'condition' => $item['condition'] ?? null,
                 ]);
             }
 

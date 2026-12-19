@@ -178,6 +178,9 @@
                                      class="w-16 h-16 object-cover rounded">
                                 <div class="flex-1">
                                     <div class="text-sm font-medium dark:text-white">{{ $item['name'] }}</div>
+                                    <div class="mb-1">
+                                        @include('partials.condition-badge', ['condition' => $item['condition'] ?? null])
+                                    </div>
                                     <div class="text-xs text-gray-600 dark:text-gray-400 mt-1">
                                         تعداد: {{ number_format($item['quantity']) }}
                                     </div>

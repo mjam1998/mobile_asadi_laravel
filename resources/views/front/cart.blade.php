@@ -84,6 +84,9 @@
 
                                         <!-- Product Info -->
                                         <div class="flex-1 min-w-0">
+                                            <div class="mb-2">
+                                                @include('partials.condition-badge', ['condition' => $item['condition'] ?? null])
+                                            </div>
                                             <a href="{{ route('product.detail', $item['slug']) }}" class="block mb-2">
                                                 <h3 class="text-base font-black text-gray-800 dark:text-gray-100 line-clamp-2 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
                                                     {{ $item['name'] }}

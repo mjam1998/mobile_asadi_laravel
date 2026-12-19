@@ -167,7 +167,10 @@
                                     <tr class="bg-white/40 dark:bg-gray-900/40 hover:bg-blue-50/40 dark:hover:bg-blue-900/10 transition-colors">
                                         <td class="px-5 py-3 text-sm text-gray-500 dark:text-gray-400">{{ $index + 1 }}</td>
                                         <td class="px-5 py-3 text-sm text-gray-900 dark:text-gray-100" title="{{ $productName }}">
-                                            {{ \Illuminate\Support\Str::limit($productName, 30) }}
+                                            <div class="flex items-center gap-2 flex-wrap">
+                                                <span>{{ \Illuminate\Support\Str::limit($productName, 30) }}</span>
+                                                @include('partials.condition-badge', ['condition' => $item->condition ?? $item->product?->condition])
+                                            </div>
                                         </td>
                                         <td class="px-5 py-3 text-sm text-gray-900 dark:text-gray-100">{{ number_format($item->price) }} تومان</td>
                                         <td class="px-5 py-3 text-sm text-gray-900 dark:text-gray-100">{{ $item->discount ? number_format($item->discount) . ' تومان' : '-' }}</td>

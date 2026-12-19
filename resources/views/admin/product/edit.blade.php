@@ -87,6 +87,18 @@
                             </div>
                         </div>
                     </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="control-label required">وضعیت محصول</label>
+                            <select class="form-control mt-2" name="condition" required>
+                                @foreach(\App\Enums\ProductCondition::cases() as $condition)
+                                    <option value="{{ $condition->value }}" {{ old('condition', $product->condition?->value ?? 'new') === $condition->value ? 'selected' : '' }}>
+                                        {{ $condition->label() }}
+                                    </option>
+                                @endforeach
+                            </select>
+                        </div>
+                    </div>
                     @if(!$product->has_sub_product)
                         <div class="col-md-6">
                             <div class="form-group">

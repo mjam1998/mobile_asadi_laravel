@@ -238,6 +238,9 @@
                                                         </a>
                                                     </div>
                                                 </div>
+                                                <div class="mb-2">
+                                                    @include('partials.condition-badge', ['condition' => $product->condition])
+                                                </div>
                                                 <a href="{{ route('product.detail', $product->slug) }}">
                                                     <h3 class="text-sm font-bold text-gray-800 dark:text-white mb-6 line-clamp-2 leading-7 h-14 group-hover:text-secondary-600 transition-colors">{{ $product->name }}
                                                     </h3>
@@ -341,6 +344,9 @@
                                     @if($discountPercent > 0)
                                         <div class="absolute top-8 left-8 bg-secondary-500 text-white text-[10px] font-black px-3 py-1.5 rounded-full shadow-lg transform -rotate-12">{{ $discountPercent }}٪-</div>
                                     @endif
+                                    <div class="mb-2">
+                                        @include('partials.condition-badge', ['condition' => $product->condition])
+                                    </div>
                                     <a href="{{ route('product.detail', $product->slug) }}">
                                         <h3 class="text-xl font-black text-gray-800 dark:text-white mb-1 line-clamp-2 leading-8">{{ $product->name }}</h3>
                                     </a>
@@ -454,6 +460,9 @@
                                                 </svg>
                                             </a>
                                         </div>
+                                    </div>
+                                    <div class="mb-2">
+                                        @include('partials.condition-badge', ['condition' => $product->condition])
                                     </div>
                                     <a href="{{ route('product.detail', $product->slug) }}">
                                         <h3 class="text-[15px] font-black text-gray-800 dark:text-zinc-100 mb-6 line-clamp-2 leading-7 h-14 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">{{ $product->name }}

@@ -141,10 +141,12 @@
                                                     @if($item->product->has_sub_product)
                                                     <td title="{{  $item->product->name .'-'.$item->subProduct->name }}">
                                                         {{ \Illuminate\Support\Str::limit(  $item->product->name .'-'.$item->subProduct->name, 25) }}
+                                                        @include('partials.condition-badge', ['condition' => $item->condition ?? $item->product?->condition, 'variant' => 'admin'])
                                                     </td>
                                                     @else
                                                     <td title="{{  $item->product->name }}">
                                                         {{ \Illuminate\Support\Str::limit(  $item->product->name , 25) }}
+                                                        @include('partials.condition-badge', ['condition' => $item->condition ?? $item->product?->condition, 'variant' => 'admin'])
                                                     </td>
                                                     @endif
 

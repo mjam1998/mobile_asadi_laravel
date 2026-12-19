@@ -111,9 +111,12 @@
                     {{-- اطلاعات محصول --}}
                     <div class="space-y-6">
                         <div>
-                            <h1 class="text-3xl font-bold text-gray-900 dark:text-white mb-2">
-                                {{ $product->name }}
-                            </h1>
+                            <div class="flex items-center gap-3 mb-2 flex-wrap">
+                                <h1 class="text-3xl font-bold text-gray-900 dark:text-white">
+                                    {{ $product->name }}
+                                </h1>
+                                @include('partials.condition-badge', ['condition' => $product->condition])
+                            </div>
                             <p class="text-gray-600 dark:text-gray-400">
                                 دسته‌بندی:
                                 <a href="{{ route('category', $product->category->slug) }}"

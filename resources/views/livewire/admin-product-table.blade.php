@@ -1,7 +1,7 @@
 <div>
     {{-- جستجو --}}
     <div class="row mb-3 g-2">
-        <div class="col-12 col-md-9">
+        <div class="col-12 col-md-5">
             <input type="text"
                    wire:model.defer="searchInput"
                    wire:keydown.enter="applySearch"
@@ -9,8 +9,23 @@
                    placeholder="جستجو بر اساس نام، اسلاگ یا کد محصول... ">
         </div>
         <div class="col-12 col-md-3">
+            <select wire:model="conditionFilter"
+                    wire:change="applySearch"
+                    class="form-select">
+                <option value="">همه وضعیت‌ها</option>
+                @foreach(\App\Enums\ProductCondition::cases() as $condition)
+                    <option value="{{ $condition->value }}">{{ $condition->label() }}</option>
+                @endforeach
+            </select>
+        </div>
+        <div class="col-12 col-md-2">
             <button wire:click="applySearch" class="btn btn-primary w-100">
                 جستجو
+            </button>
+        </div>
+        <div class="col-12 col-md-2">
+            <button wire:click="resetFilters" class="btn btn-secondary w-100">
+                پاک کردن
             </button>
         </div>
 
@@ -27,6 +42,7 @@
                 <th class="text-center">کد</th>
                 <th class="text-center">دسته بندی</th>
                 <th class="text-center">وضعیت</th>
+                <th class="text-center">وضعیت محصول</th>
                 <th class="text-center">عملیات</th>
             </tr>
             </thead>
@@ -50,6 +66,9 @@
                         @else
                             <span class="badge bg-secondary">غیرفعال</span>
                         @endif
+                    </td>
+                    <td class="text-center">
+                        @include('partials.condition-badge', ['condition' => $product->condition, 'variant' => 'admin'])
                     </td>
                     <td class="text">
                         <div class="dropdown position-static">
@@ -107,7 +126,7 @@
                 </tr>
             @empty
                 <tr>
-                    <td colspan="6" class="text-center text-muted">
+                    <td colspan="7" class="text-center text-muted">
                          محصول یافت نشد
                     </td>
                 </tr>
