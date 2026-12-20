@@ -152,13 +152,13 @@
     <!--GOLDEN TIME SECTION-->
     <section class="overflow-hidden dark:bg-[#030712] transition-colors duration-500">
         <div class="container">
-            <div class="relative bg-white/40 dark:bg-white/[0.02] backdrop-blur-3xl rounded-[4rem] p-2 overflow-hidden border border-white/80 dark:border-white/10 shadow-2xl shadow-secondary-500/5">
-                <div class="absolute top-0 left-0 w-full h-full pointer-events-none overflow-hidden rounded-[4rem]">
+            <div class="relative bg-white/40 dark:bg-white/[0.02] backdrop-blur-3xl rounded-[2rem] sm:rounded-[4rem] p-1 sm:p-2 overflow-hidden border border-white/80 dark:border-white/10 shadow-2xl shadow-secondary-500/5">
+                <div class="absolute top-0 left-0 w-full h-full pointer-events-none overflow-hidden rounded-[2rem] sm:rounded-[4rem]">
                     <div class="absolute -top-1/4 -right-1/4 w-[60%] h-[60%] bg-secondary-500/10 dark:bg-secondary-500/20 rounded-full blur-[120px] "></div>
                     <div class="absolute -bottom-1/4 -left-1/4 w-[60%] h-[60%] bg-blue-500/10 dark:bg-blue-600/10 rounded-full blur-[120px]"></div>
                 </div>
                 <div class="relative z-10 flex flex-col lg:flex-row items-stretch">
-                    <div class="w-full lg:w-1/3 xl:w-1/4 p-10 flex flex-col justify-between border-b lg:border-b-0 lg:border-l border-gray-100 dark:border-white/5">
+                    <div class="w-full lg:w-1/3 xl:w-1/4 p-6 sm:p-10 flex flex-col justify-between border-b lg:border-b-0 lg:border-l border-gray-100 dark:border-white/5">
                         <div>
                             <div class="flex items-center gap-3 mb-8">
                                 <span class="flex h-4 w-4 relative">
@@ -202,7 +202,7 @@
                             </svg>
                         </a>
                     </div>
-                    <div class="w-full lg:w-2/3 xl:w-3/4 p-8 lg:p-14 overflow-hidden">
+                    <div class="w-full lg:w-2/3 xl:w-3/4 p-3 sm:p-8 lg:p-14 overflow-hidden">
                         <div class="swiper incredibleSwiper !overflow-visible">
                             <div class="swiper-wrapper">
                                 @forelse($goldenProducts as $product)
@@ -217,7 +217,7 @@
                                     <div class="swiper-slide h-auto">
                                         <div class="group relative h-full pt-10">
                                             <div class="absolute inset-0 bg-white/60 dark:bg-white/[0.03] backdrop-blur-2xl rounded-[3.5rem] border border-white dark:border-white/10 shadow-xl transition-all duration-500 group-hover:border-secondary-400/50 group-hover:shadow-secondary-500/10"></div>
-                                            <div class="relative p-8 flex flex-col h-full z-10 transition-transform duration-500 group-hover:-translate-y-4">
+                                            <div class="relative p-5 sm:p-8 flex flex-col h-full z-10 transition-transform duration-500 group-hover:-translate-y-4">
                                                 @if($discountPercent > 0)
                                                     <div class="absolute -top-4 -right-2 z-20">
                                                         <div class="bg-gradient-to-br from-secondary-400 to-secondary-600 text-white text-[11px] font-black w-12 h-12 rounded-2xl flex items-center justify-center shadow-lg shadow-secondary-500/40 rotate-12 group-hover:rotate-0 transition-transform">{{ $discountPercent }}٪
@@ -227,7 +227,7 @@
                                                 <div class="relative mb-8 flex items-center justify-center">
                                                     <div class="absolute w-32 h-32 bg-secondary-500/20 blur-[50px] rounded-full opacity-0 group-hover:opacity-100 transition-opacity"></div>
                                                     <a href="{{ route('product.detail', $product->slug) }}" class="relative z-10 block">
-                                                        <img src="{{ $productImage }}" class="relative z-10 w-full h-48 object-contain transition-all duration-700 group-hover:scale-110 group-hover:-rotate-3" alt="{{ $product->image_alt }}" title="{{ $product->image_title }}">
+                                                        <img src="{{ $productImage }}" class="relative z-10 w-full h-36 sm:h-48 object-contain transition-all duration-700 group-hover:scale-110 group-hover:-rotate-3" alt="{{ $product->image_alt }}" title="{{ $product->image_title }}">
                                                     </a>
                                                     <div class="absolute top-0 left-0 z-20 flex flex-col gap-3 opacity-0 group-hover:opacity-100 -translate-x-4 group-hover:translate-x-0 transition-all duration-500">
                                                         <a href="{{ route('product.detail', $product->slug) }}" class="w-10 h-10 bg-white/90 dark:bg-gray-900/90 backdrop-blur-xl text-gray-900 dark:text-white rounded-xl flex items-center justify-center shadow-sm border border-white dark:border-gray-700 hover:bg-secondary-500 dark:hover:bg-secondary-500 hover:text-white transition-all">
@@ -437,20 +437,20 @@
                             $discountPercent = ($discountAmount > 0 && $basePrice > 0) ? round($discountAmount * 100 / $basePrice) : 0;
                             $productImage = $product->image ? asset('product/'.$product->image) : asset('category/'.$product->category->image);
                         @endphp
-                        <div class="swiper-slide h-auto p-4">
-                            <div class="group relative h-full pt-12">
+                        <div class="swiper-slide h-auto p-2 sm:p-4">
+                            <div class="group relative h-full pt-10 sm:pt-12">
                                 <div class="absolute inset-0 bg-white/80 dark:bg-[#0a0a0a]/40 backdrop-blur-[20px] rounded-[3rem] border border-gray-100 dark:border-white/[0.08] shadow-[0_20px_50px_rgba(0,0,0,0.02)] transition-all duration-700 group-hover:border-blue-500/50 dark:group-hover:shadow-[0_0_60px_rgba(37,99,235,0.12)]"></div>
-                                <div class="relative p-7 flex flex-col h-full z-10 transition-transform duration-500 group-hover:-translate-y-4">
+                                <div class="relative p-5 sm:p-7 flex flex-col h-full z-10 transition-transform duration-500 group-hover:-translate-y-4">
                                     @if($discountPercent > 0)
                                         <div class="absolute -top-6 -right-2 z-20">
                                             <div class="bg-secondary-500 dark:bg-[#ff1744] text-white text-[12px] font-black w-12 h-12 rounded-[1.2rem] flex items-center justify-center shadow-xl shadow-red-500/40 dark:shadow-[#ff1744]/30 rotate-12 group-hover:rotate-0 transition-all duration-500 border-2 border-white dark:border-white/20">{{ $discountPercent }}٪
                                             </div>
                                         </div>
                                     @endif
-                                    <div class="relative mb-8 flex items-center justify-center min-h-[180px]">
+                                    <div class="relative mb-5 sm:mb-8 flex items-center justify-center min-h-[140px] sm:min-h-[180px]">
                                         <div class="absolute w-40 h-40 bg-blue-500/20 dark:bg-indigo-500/20 blur-[70px] rounded-full opacity-0 group-hover:opacity-100 transition-all duration-1000"></div>
                                         <a href="{{ route('product.detail', $product->slug) }}" class="relative z-10 block w-full">
-                                            <img src="{{ $productImage }}" class="relative z-10 w-full h-44 object-contain transition-all duration-700 group-hover:scale-110 group-hover:drop-shadow-[0_15px_35px_rgba(37,99,235,0.3)]" alt="{{ $product->image_alt }}" title="{{ $product->image_title }}">
+                                            <img src="{{ $productImage }}" class="relative z-10 w-full h-32 sm:h-44 object-contain transition-all duration-700 group-hover:scale-110 group-hover:drop-shadow-[0_15px_35px_rgba(37,99,235,0.3)]" alt="{{ $product->image_alt }}" title="{{ $product->image_title }}">
                                         </a>
                                         <div class="absolute top-0 -left-2 z-20 flex flex-col gap-3 opacity-0 group-hover:opacity-100 -translate-x-4 group-hover:translate-x-0 transition-all duration-500">
                                             <a href="{{ route('product.detail', $product->slug) }}" class="w-10 h-10 bg-white/90 dark:bg-zinc-900/90 backdrop-blur-xl text-gray-900 dark:text-white rounded-xl flex items-center justify-center shadow-sm border border-white dark:border-white/10 hover:bg-secondary-500 dark:hover:bg-secondary-500 hover:text-white transition-all">
@@ -489,8 +489,8 @@
                             </div>
                         </div>
                     @empty
-                        <div class="swiper-slide h-auto p-4">
-                            <div class="group relative h-full pt-12">
+                        <div class="swiper-slide h-auto p-2 sm:p-4">
+                            <div class="group relative h-full pt-10 sm:pt-12">
                                 <div class="absolute inset-0 bg-white/80 dark:bg-[#0a0a0a]/40 backdrop-blur-[20px] rounded-[3rem] border border-gray-100 dark:border-white/[0.08]"></div>
                                 <div class="relative p-10 flex items-center justify-center h-full min-h-[300px] text-center">
                                     <p class="text-gray-500 dark:text-gray-400 font-bold">در حال حاضر محصول پرفروشی ثبت نشده است.</p>

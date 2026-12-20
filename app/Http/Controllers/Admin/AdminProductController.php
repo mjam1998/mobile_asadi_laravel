@@ -56,6 +56,7 @@ class AdminProductController extends Controller
             'image_alt'        => 'nullable|string|max:400',
             'image_title'      => 'nullable|string|max:400',
             'is_golden'        => 'nullable|boolean',
+            'has_sub_product'  => 'nullable|boolean',
             'condition'        => ['nullable', Rule::enum(ProductCondition::class)],
         ], [
             // پیام‌های فارسی
@@ -106,6 +107,7 @@ class AdminProductController extends Controller
             $data['image'] = $filename;
         }
         $data['is_golden'] = $request->boolean('is_golden');
+        $data['has_sub_product'] = $request->boolean('has_sub_product');
         $data['condition'] = $request->input('condition') ?: ProductCondition::New->value;
         Product::create($data);
         return redirect()->route('admin.product.index')->with('success',' محصول با موفقیت افزوده شد.');
@@ -121,7 +123,7 @@ class AdminProductController extends Controller
 
     public function update(Request $request, Product $product)
     {
-        $hasSubProducts = $product->subProducts()->exists();
+        $hasSubProducts = $request->boolean('has_sub_product') || $product->subProducts()->exists();
 
         $rules = [
             'category_id'      => 'required|exists:categories,id',
@@ -143,6 +145,7 @@ class AdminProductController extends Controller
             'image_alt'        => 'nullable|string|max:400',
             'image_title'      => 'nullable|string|max:400',
             'is_golden'        => 'nullable|boolean',
+            'has_sub_product'  => 'nullable|boolean',
             'condition'        => ['nullable', Rule::enum(ProductCondition::class)],
         ];
 
@@ -179,6 +182,7 @@ class AdminProductController extends Controller
         }
 
         $data['is_golden'] = $request->boolean('is_golden');
+        $data['has_sub_product'] = $hasSubProducts;
         $data['condition'] = $request->input('condition') ?: ($product->condition?->value ?? ProductCondition::New->value);
         $product->update($data);
 
@@ -961,7 +965,12 @@ class AdminProductController extends Controller
 
     public function destroySubProduct(SubProduct $subproduct)
     {
+        $product = $subproduct->product;
         $subproduct->delete();
+
+        if ($product && ! $product->subProducts()->exists()) {
+            $product->update(['has_sub_product' => false]);
+        }
 
         return back()->with('success','زیرمحصول حذف شد.');
     }
@@ -973,13 +982,16 @@ class AdminProductController extends Controller
     {
         $data = $request->validate([
             'name'    => 'required|string',
-            'code'    => 'required|string',
+            'code'    => ['required', 'string', 'max:255', Rule::unique('sub_products', 'code')->ignore($subproduct->id)],
             'price'    => 'required|numeric|min:0',
             'discount' => 'nullable|numeric|min:0',
+            'count'    => 'nullable|integer|min:0',
         ], [
 
             'price.required' => 'وارد کردن قیمت الزامی است.',
             'name.required' => 'وارد کردن نام الزامی است.',
+            'code.required' => 'وارد کردن کد الزامی است.',
+            'code.unique' => 'این کد زیرمحصول قبلا ثبت شده است.',
         ]);
 
         $subproduct->update($data);
@@ -1000,15 +1012,25 @@ class AdminProductController extends Controller
     public function storeSubProduct(Request $request, Product $product){
         $data = $request->validate([
             'name'    => 'required|string',
+            'code'    => ['nullable', 'string', 'max:255', Rule::unique('sub_products', 'code')],
             'price'    => 'required|numeric|min:0',
             'discount' => 'nullable|numeric|min:0',
+            'count'    => 'nullable|integer|min:0',
         ], [
 
             'price.required' => 'وارد کردن قیمت الزامی است.',
             'name.required' => 'وارد کردن نام الزامی است.',
+            'code.unique' => 'این کد زیرمحصول قبلا ثبت شده است.',
         ]);
 
+        if (empty($data['code'])) {
+            $data['code'] = null;
+        }
+
         $product->subProducts()->create($data);
+        if (! $product->has_sub_product) {
+            $product->update(['has_sub_product' => true]);
+        }
         return redirect()
             ->route('admin.product.edit', $product->id)
             ->with('success','زیرمحصول با موفقیت افزوده شد.');

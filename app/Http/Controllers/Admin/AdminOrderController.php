@@ -48,7 +48,7 @@ class AdminOrderController extends Controller
         try {
             $data = [
                 'status' => $validated['status'],
-                'send_method_id' => $validated['send_method_id'],
+                'send_method_id' => $validated['send_method_id'] ?? null,
                 'track_number' => $validated['track_number'],
             ];
 
@@ -225,18 +225,19 @@ class AdminOrderController extends Controller
 <div class="info-section">
     <h3>اطلاعات مشتری</h3>
     <div class="info-row"><strong>نام:</strong> ' . $order->name . '</div>
-    <div class="info-row"><strong>موبایل:</strong> ' . $order->mobile . '</div>
-    <div class="info-row"><strong>استان:</strong> ' . $order->state . '</div>
-    <div class="info-row"><strong>شهر:</strong> ' . $order->city . '</div>
-    <div class="info-row"><strong>کد پستی:</strong> ' . $order->postal_code . '</div>
+    <div class="info-row"><strong>موبایل:</strong> ' . ($order->mobile ?: '-') . '</div>
+    <div class="info-row"><strong>استان:</strong> ' . ($order->state ?: '-') . '</div>
+    <div class="info-row"><strong>شهر:</strong> ' . ($order->city ?: '-') . '</div>
+    <div class="info-row"><strong>کد پستی:</strong> ' . ($order->postal_code ?: '-') . '</div>
 </div>
 
 <div class="info-section">
     <h3>اطلاعات ارسال و پرداخت</h3>
-    <div class="info-row"><strong>روش ارسال:</strong> ' . $order->sendMethod->name . '</div>
-    <div class="info-row"><strong>آدرس:</strong> ' . $order->address . '</div>
-     <div class="info-row">تاریخ ارسال: ' . \Morilog\Jalali\Jalalian::fromDateTime($order->send_at)->format('Y/m/d') . '</div>
-     <div class="info-row"><strong>کد پیگیری روش ارسال:</strong> ' . $order->track_number . '</div>
+    <div class="info-row"><strong>نوع سفارش:</strong> ' . ($order->type?->label() ?? 'آنلاین') . '</div>
+    <div class="info-row"><strong>روش ارسال:</strong> ' . ($order->sendMethod?->name ?? 'فروش حضوری') . '</div>
+    <div class="info-row"><strong>آدرس:</strong> ' . ($order->address ?: '-') . '</div>
+     <div class="info-row">تاریخ ارسال: ' . ($order->send_at ? \Morilog\Jalali\Jalalian::fromDateTime($order->send_at)->format('Y/m/d') : '-') . '</div>
+     <div class="info-row"><strong>کد پیگیری روش ارسال:</strong> ' . ($order->track_number ?: '-') . '</div>
 </div>
 
 <div class="info-section">

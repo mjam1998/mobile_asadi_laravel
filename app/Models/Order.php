@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\OrderStatus;
+use App\Enums\OrderType;
 use Illuminate\Database\Eloquent\Model;
 
 class Order extends Model
@@ -11,6 +12,8 @@ class Order extends Model
       'send_method_id',
         'code',
       'status',
+      'type',
+      'admin_id',
       'name',
       'mobile',
       'total_amount',
@@ -20,6 +23,7 @@ class Order extends Model
       'city',
       'address',
       'postal_code',
+      'note',
       'is_paid',
       'authority',
       'ref_id',
@@ -29,6 +33,7 @@ class Order extends Model
 
     protected $casts = [
        'status' => OrderStatus::class,
+       'type' => OrderType::class,
         'is_paid' => 'boolean',
     ];
 
@@ -39,5 +44,13 @@ class Order extends Model
     public function orderItems()
     {
         return $this->hasMany(OrderItem::class);
+    }
+    public function admin()
+    {
+        return $this->belongsTo(User::class, 'admin_id');
+    }
+    public function inventoryLogs()
+    {
+        return $this->hasMany(InventoryLog::class);
     }
 }

@@ -49,24 +49,30 @@
                                         </tr>
                                         <tr>
                                             <th>موبایل</th>
-                                            <td>{{ $order->mobile }}</td>
+                                            <td>{{ $order->mobile ?: '-' }}</td>
                                         </tr>
                                         <tr>
                                             <th>استان</th>
-                                            <td>{{ $order->state }}</td>
+                                            <td>{{ $order->state ?: '-' }}</td>
                                         </tr>
                                         <tr>
                                             <th>شهر</th>
-                                            <td>{{ $order->city }}</td>
+                                            <td>{{ $order->city ?: '-' }}</td>
                                         </tr>
                                         <tr>
                                             <th>کد پستی</th>
-                                            <td>{{ $order->postal_code }}</td>
+                                            <td>{{ $order->postal_code ?: '-' }}</td>
                                         </tr>
                                         <tr>
                                             <th>آدرس</th>
-                                            <td>{{ $order->address }}</td>
+                                            <td>{{ $order->address ?: '-' }}</td>
                                         </tr>
+                                        @if($order->note)
+                                            <tr>
+                                                <th>توضیحات</th>
+                                                <td>{{ $order->note }}</td>
+                                            </tr>
+                                        @endif
                                         </tbody>
                                     </table>
                                 </div>
@@ -77,6 +83,20 @@
                                 <div class="table-responsive">
                                     <table class="table table-bordered">
                                         <tbody>
+                                        <tr>
+                                            <th width="30%">نوع سفارش</th>
+                                            <td>
+                                                <span class="badge bg-{{ $order->type?->color() ?? 'secondary' }}">
+                                                    {{ $order->type?->label() ?? 'آنلاین' }}
+                                                </span>
+                                            </td>
+                                        </tr>
+                                        @if($order->admin_id)
+                                            <tr>
+                                                <th>ثبت‌کننده</th>
+                                                <td>{{ $order->admin?->name ?? '-' }}</td>
+                                            </tr>
+                                        @endif
                                         <tr>
                                             <th width="30%">مبلغ کل</th>
                                             <td>{{ number_format($order->total_amount) }} تومان</td>
@@ -191,7 +211,7 @@
                                             <div class="mb-3">
                                                 <label for="send_method_id" class="form-label">روش ارسال</label>
                                                 <select name="send_method_id" id="send_method_id" class="form-control">
-                                                    <option value="0">انتخاب کنید</option>
+                                                    <option value="">انتخاب کنید</option>
                                                     @foreach($sendMethods as $method)
                                                         <option value="{{ $method->id }}"
                                                             {{ old('send_method_id', $order->send_method_id) == $method->id  }}>

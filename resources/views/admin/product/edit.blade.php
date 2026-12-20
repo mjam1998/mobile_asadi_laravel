@@ -89,6 +89,15 @@
                     </div>
                     <div class="col-md-6">
                         <div class="form-group">
+                            <label class="control-label">دارای زیرمحصول (متغیر)</label>
+                            <div class="form-check mt-3">
+                                <input type="checkbox" class="form-check-input" id="has_sub_product" name="has_sub_product" value="1" {{ old('has_sub_product', $product->has_sub_product) ? 'checked' : '' }}>
+                                <label class="form-check-label" for="has_sub_product">این محصول دارای زیرگروه/زیرمحصول است</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
                             <label class="control-label required">وضعیت محصول</label>
                             <select class="form-control mt-2" name="condition" required>
                                 @foreach(\App\Enums\ProductCondition::cases() as $condition)
@@ -178,8 +187,7 @@
                 </div>
 
             </form>
-            @if($product->has_sub_product)
-                <hr class="mt-5">
+            <hr class="mt-5">
                 <div class="d-flex align-items-center mt-4 mb-3">
                     <h4 class="mb-0">
                         <i class="bi bi-box-seam"></i> زیرمحصول‌ها
@@ -199,6 +207,7 @@
                             <th>کد</th>
                             <th>قیمت</th>
                             <th>تخفیف</th>
+                            <th>موجودی</th>
                             <th>عملیات</th>
                         </tr>
                         </thead>
@@ -210,6 +219,7 @@
                                 <td>{{ $sub->code }}</td>
                                 <td>{{ number_format($sub->price) }}</td>
                                 <td>{{ $sub->discount }}</td>
+                                <td>{{ $sub->count ?? '-' }}</td>
                                 <td>
                                     <div class="dropdown position-static">
                                         <button class="btn btn-sm btn-light" type="button" data-bs-toggle="dropdown" data-bs-boundary="viewport">
@@ -247,7 +257,6 @@
                         </tbody>
                     </table>
                 </div>
-            @endif
 
         </div>
     </div>

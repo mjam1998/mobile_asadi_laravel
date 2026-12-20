@@ -16,6 +16,11 @@
                            value="{{ old('name') }}" required>
                 </div>
                 <div class="mb-3">
+                    <label>کد</label>
+                    <input type="text" name="code" class="form-control "
+                           value="{{ old('code') }}">
+                </div>
+                <div class="mb-3">
                     <label class="required">قیمت</label>
                     <input type="number" name="price" class="form-control "
                            value="{{ old('price') }}" required>
@@ -25,6 +30,11 @@
                     <label>میزان تخفیف</label>
                     <input type="number" name="discount" class="form-control"
                            value="{{ old('discount') }}">
+                </div>
+                <div class="mb-3">
+                    <label>موجودی</label>
+                    <input type="number" name="count" class="form-control"
+                           value="{{ old('count') }}" min="0">
                 </div>
 
                 <button class="btn btn-primary">ذخیره</button>

@@ -5,6 +5,8 @@ use App\Http\Controllers\Admin\AdminBlogController;
 use App\Http\Controllers\Admin\AdminCategoryController;
 use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Admin\AdminExtraPageController;
+use App\Http\Controllers\Admin\AdminInPersonSaleController;
+use App\Http\Controllers\Admin\AdminInventoryController;
 use App\Http\Controllers\Admin\AdminOrderController;
 use App\Http\Controllers\Admin\AdminProductController;
 use App\Http\Controllers\Admin\AdminSendMethodController;
@@ -132,6 +134,16 @@ Route::prefix('/admin')->middleware('auth')->group(function(){
      Route::get('/show/{order}', [AdminOrderController::class,'show'])->name('admin.order.show');
      Route::put('/update/{order}', [AdminOrderController::class,'update'])->name('admin.order.update');
        Route::get('/{id}/invoice-pdf', [AdminOrderController::class, 'downloadInvoicePdf'])->name('admin.order.invoice-pdf');
+   });
+   Route::prefix('/in-person-sale')->group(function(){
+       Route::get('/index', [AdminInPersonSaleController::class, 'index'])->name('admin.in-person-sale.index');
+       Route::post('/store', [AdminInPersonSaleController::class, 'store'])->name('admin.in-person-sale.store');
+       Route::get('/product-search', [AdminInPersonSaleController::class, 'searchProducts'])->name('admin.in-person-sale.product-search');
+   });
+   Route::prefix('/inventory')->group(function(){
+       Route::get('/index', [AdminInventoryController::class, 'index'])->name('admin.inventory.index');
+       Route::post('/adjust', [AdminInventoryController::class, 'adjust'])->name('admin.inventory.adjust');
+       Route::get('/logs', [AdminInventoryController::class, 'logs'])->name('admin.inventory.logs');
    });
    Route::prefix('/banner')->group(function(){
        Route::get('/index', [AdminBannerController::class, 'index'])->name('admin.banners.index');

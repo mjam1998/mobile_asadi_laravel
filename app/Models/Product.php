@@ -52,6 +52,10 @@ class Product extends Model
     {
         return $this->hasMany(SubProduct::class);
     }
+    public function inventoryLogs()
+    {
+        return $this->hasMany(InventoryLog::class);
+    }
 
     public function setActiveStatus(bool $active): void
     {

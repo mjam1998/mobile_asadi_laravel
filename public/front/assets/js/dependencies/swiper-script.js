@@ -136,12 +136,12 @@ document.addEventListener("DOMContentLoaded", () => {
  */
 document.addEventListener("DOMContentLoaded", () => {
     const productSwiper = new Swiper(".productSwiper", {
-        slidesPerView: 1.3,
-        spaceBetween: 20,
+        slidesPerView: 1.05,
+        spaceBetween: 12,
         speed: 600,
         navigation: { nextEl: ".prod-next", prevEl: ".prod-prev" },
         breakpoints: {
-            640: { slidesPerView: 2.2 },
+            640: { slidesPerView: 2.2, spaceBetween: 20 },
             1024: { slidesPerView: 3.5 },
             1280: { slidesPerView: 4.5 },
         },
@@ -157,9 +157,9 @@ document.addEventListener("DOMContentLoaded", () => {
 document.addEventListener('DOMContentLoaded', function () {
     const incredibleSwiper = new Swiper('.incredibleSwiper', {
         rtl: true,
-        spaceBetween: 24,
+        spaceBetween: 12,
 
-        slidesPerView: 1.2,
+        slidesPerView: 1.05,
         centeredSlides: false,
 
         loop: false,

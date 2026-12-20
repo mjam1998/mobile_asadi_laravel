@@ -105,6 +105,15 @@
                     </div>
                     <div class="col-md-6">
                         <div class="form-group">
+                            <label class="control-label">دارای زیرمحصول (متغیر)</label>
+                            <div class="form-check mt-3">
+                                <input type="checkbox" class="form-check-input" id="has_sub_product" name="has_sub_product" value="1" {{ old('has_sub_product') ? 'checked' : '' }}>
+                                <label class="form-check-label" for="has_sub_product">این محصول دارای زیرگروه/زیرمحصول است (بعد از ذخیره می‌توانید زیرمحصول‌ها را اضافه کنید)</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
                             <label class="control-label required">وضعیت محصول</label>
                             <select class="form-control mt-2" name="condition" required>
                                 @foreach(\App\Enums\ProductCondition::cases() as $condition)

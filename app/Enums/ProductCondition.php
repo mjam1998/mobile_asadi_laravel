@@ -22,7 +22,7 @@ enum ProductCondition: string
         return match ($this) {
             self::New => 'bg-emerald-500 text-white',
             self::SecondHand => 'bg-amber-500 text-white',
-            self::Working => 'bg-sky-500 text-white',
+            self::Working => 'bg-blue-500 text-white',
         };
     }
 

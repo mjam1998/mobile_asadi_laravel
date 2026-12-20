@@ -34,6 +34,11 @@
             <input type="number" name="discount" class="form-control"
                    value="{{ old('discount',$subproduct->discount) }}">
         </div>
+        <div class="mb-3">
+            <label>موجودی</label>
+            <input type="number" name="count" class="form-control"
+                   value="{{ old('count',$subproduct->count) }}" min="0">
+        </div>
 
         <button class="btn btn-primary">ذخیره</button>
     </form>

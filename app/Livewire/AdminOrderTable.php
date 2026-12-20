@@ -18,6 +18,7 @@ class AdminOrderTable extends Component
 
     // فیلتر وضعیت
     public $statusFilter = '';
+    public $typeFilter = '';
 
     public function applySearch()
     {
@@ -30,6 +31,7 @@ class AdminOrderTable extends Component
         $this->searchInput = '';
         $this->search = '';
         $this->statusFilter = '';
+        $this->typeFilter = '';
         $this->resetPage();
     }
 
@@ -45,6 +47,9 @@ class AdminOrderTable extends Component
             })
             ->when($this->statusFilter !== '', function ($query) {
                 $query->where('status', $this->statusFilter);
+            })
+            ->when($this->typeFilter !== '', function ($query) {
+                $query->where('type', $this->typeFilter);
             })
             ->latest()
             ->paginate(15);

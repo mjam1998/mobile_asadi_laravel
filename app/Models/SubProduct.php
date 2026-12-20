@@ -16,9 +16,14 @@ class SubProduct extends Model
       'name',
       'price',
       'discount',
+      'count',
     ];
 
     public function product(){
         return $this->belongsTo(Product::class);
+    }
+    public function inventoryLogs()
+    {
+        return $this->hasMany(InventoryLog::class);
     }
 }

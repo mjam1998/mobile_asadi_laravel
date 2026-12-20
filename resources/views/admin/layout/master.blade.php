@@ -66,6 +66,15 @@
                 </ul>
             </li>
             <li><a href="{{route('admin.order.index')}}"  ><i class="bi bi-cart"></i> سفارشات</a></li>
+            <li><a href="{{route('admin.in-person-sale.index')}}"  ><i class="bi bi-shop"></i> فروش حضوری</a></li>
+            <li class="has-submenu" >
+                <a href="javascript:void(0)" class="menu-toggle">
+                    <i class="bi bi-boxes"></i> انبارداری</a>
+                <ul class="submenu">
+                    <li><a href="{{route('admin.inventory.index')}}" style="font-size: small"><i class="bi bi-box-seam"></i> موجودی محصولات</a></li>
+                    <li><a href="{{route('admin.inventory.logs')}}" style="font-size: small"><i class="bi bi-clock-history"></i> لاگ افزایش/کاهش</a></li>
+                </ul>
+            </li>
             <li><a href="{{route('admin.blog.index')}}"  ><i class="bi bi-layout-text-sidebar"></i> بلاگ</a></li>
             <li><a href="{{route('admin.send-method.index')}}"  ><i class="bi bi-truck"></i> روش ارسال</a></li>
             <li><a href="{{route('admin.banners.index')}}"  ><i class="bi bi-image"></i> بنرها</a></li>
