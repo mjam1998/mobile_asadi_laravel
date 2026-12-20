@@ -471,9 +471,11 @@
                     <div class="w-28 h-36 bg-white/30 dark:bg-white/[0.02] backdrop-blur-xl rounded-2xl border border-gray-200 dark:border-white/10 flex flex-col items-center justify-center p-4 transition-all duration-500 hover:shadow-2xl hover:border-blue-500/30 group">
                         <a referrerpolicy='origin' target='_blank' href='https://trustseal.enamad.ir/?id=523864&Code=zrxd628pd7IxaSUwAeiZHDk7msbhNqkR'><img referrerpolicy='origin' src='https://trustseal.enamad.ir/logo.aspx?id=523864&Code=zrxd628pd7IxaSUwAeiZHDk7msbhNqkR' alt='' style='cursor:pointer' code='zrxd628pd7IxaSUwAeiZHDk7msbhNqkR'></a>
                     </div>
-                    <div class="w-28 h-36 bg-white/30 dark:bg-white/[0.02] backdrop-blur-xl rounded-2xl border border-gray-200 dark:border-white/10 flex flex-col items-center justify-center p-4 transition-all duration-500 hover:shadow-2xl hover:border-blue-500/30 group">
-                        <script src="https://www.zarinpal.com/webservice/TrustCode" type="text/javascript"></script>
-                    </div>
+                    @if(env('ZIBAL_SEAL_ID'))
+                        <div class="w-28 h-36 bg-white/30 dark:bg-white/[0.02] backdrop-blur-xl rounded-2xl border border-gray-200 dark:border-white/10 flex flex-col items-center justify-center p-4 transition-all duration-500 hover:shadow-2xl hover:border-blue-500/30 group">
+                            <script src="https://zibal.ir/trust/scripts/zibal-trust-v5.js?id={{ env('ZIBAL_SEAL_ID') }}" integrity="sha384-jXlaiy/Bsd7yaQjn3w/hIjhgGbG6mfLE0aGbMpoIhJHqO/wcm70+ZPHftRioLPF9" crossorigin="anonymous" type="text/javascript"></script>
+                        </div>
+                    @endif
                 </div>
             </div>
         </div>

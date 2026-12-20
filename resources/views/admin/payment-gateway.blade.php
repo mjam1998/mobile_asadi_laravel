@@ -38,6 +38,17 @@
 
                         </div>
                     </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label class="control-label">مرچنت درگاه زیبال (Zibal Merchant)</label>
+                            <input type="text" class="form-control mt-2" name="merchant"
+                                   value="{{ old('merchant', $gateway->merchant) }}"
+                                   placeholder="مثال: zibal یا شناسه درگاه شما">
+                            <small class="text-muted d-block mt-1">
+                                این مقدار از پنل زیبال دریافت می‌شود. در صورت خالی گذاشتن، مقدار تنظیم‌شده در فایل <code>.env</code> استفاده خواهد شد.
+                            </small>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="row text-center mt-4">

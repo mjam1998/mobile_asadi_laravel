@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class PaymentGateway extends Model
 {
-    protected $fillable = [ 'is_active'];
+    protected $fillable = [ 'is_active', 'merchant'];
 
     protected $casts = ['is_active' => 'boolean'];
 }

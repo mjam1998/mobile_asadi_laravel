@@ -387,31 +387,32 @@ class OrderController extends Controller
             'pay_amount' => $finalTotal,
             'cart' => $updatedCart,
         ]);
-        $backUrl=route('pay.call.back');
+        $backUrl = route('pay.call.back');
 
-        $response= Http::withOptions([
+        $response = Http::withOptions([
             'verify' => false,
         ])->withHeaders([
             'Content-Type' => 'application/json',
             'Accept' => 'application/json',
-
-        ])->post('https://sandbox.zarinpal.com/pg/v4/payment/request.json', [
-            "merchant_id" => env('ZARINPAL_MERCHANT_ID'),
-            "amount" => $finalTotal * 10,
-            "description"=>"پرداخت در فروشگاه آقای صفر تا صد",
-
-            "callback_url"=>$backUrl
+        ])->post('https://gateway.zibal.ir/v1/request', [
+            "merchant" => $this->zibalMerchant(),
+            "amount" => $finalTotal * 10, // زیبال مبلغ را به ریال دریافت می‌کند
+            "callbackUrl" => $backUrl,
+            "description" => "پرداخت در فروشگاه آقای صفر تا صد",
+            "mobile" => $validated['mobile'],
         ]);
 
-        $result = json_decode($response->getBody(), true);
+        $result = $response->json();
 
-        $code = $result['data']['code']?? null ;
+        if (($result['result'] ?? null) == 100) {
+            $trackId = $result['trackId'];
 
-        if ($code == 100) {
-            $authority = $result['data']['authority'];
+            session()->put('checkout_data.track_id', $trackId);
 
-            return redirect()->away("https://sandbox.zarinpal.com/pg/StartPay/{$authority}");
+            return redirect()->away("https://gateway.zibal.ir/start/{$trackId}");
         }
+
+        Log::error('Zibal request failed.', ['response' => $result]);
 
         return redirect()->back()->with('error','خطا در ایجاد درگاه پرداخت.');
     }
@@ -419,19 +420,20 @@ class OrderController extends Controller
     public function payCallback(Request $request)
     {
 
-        $authority = $request->input('Authority');
-        $status = $request->input('Status');
+        $trackId = $request->input('trackId');
+        $success = $request->input('success');
 
-        if ($status == 'OK') {
+        $checkoutData = session()->get('checkout_data');
 
-            $checkoutData = session()->get('checkout_data');
+        if ($success == 1 && $trackId && $checkoutData) {
+
             do {
                 $code = strtoupper(Str::random(8));
             } while (Order::where('code', $code)->exists());
 
            $order= Order::query()->create([
                'code' => $code,
-               'authority' => $authority,
+               'authority' => $trackId,
                'send_method_id'=>$checkoutData['send_method_id'],
                'name'=>$checkoutData['name'],
                'mobile'=>$checkoutData['mobile'],
@@ -474,24 +476,23 @@ class OrderController extends Controller
 
       $order = Order::query()->where('code', $code)->first();
 
-        $response= Http::withOptions([
-            'verify' => false,
-        ])->withHeaders([
-            'Content-Type' => 'application/json',
-            'Accept' => 'application/json',
-
-        ])->post('https://sandbox.zarinpal.com/pg/v4/payment/verify.json', [
-            "merchant_id" => env('ZARINPAL_MERCHANT_ID'),
-            "amount" => $order->pay_amount * 10,
-            "authority"=>$order->authority
-        ]);
+      $response = Http::withOptions([
+          'verify' => false,
+      ])->withHeaders([
+          'Content-Type' => 'application/json',
+          'Accept' => 'application/json',
+      ])->post('https://gateway.zibal.ir/v1/verify', [
+          "merchant" => $this->zibalMerchant(),
+          "trackId" => (int) $order->authority,
+      ]);
 
         $result = $response->json();
 
-        if ($result['data']['code'] == 100 || 101){
+        // 100 : تایید موفق - 201 : قبلا تایید شده
+        if (in_array($result['result'] ?? null, [100, 201])){
             $order->update([
                 'is_paid'=>true,
-                'ref_id'=>$result['data']['ref_id'],
+                'ref_id'=>$result['refNumber'] ?? null,
                 'paid_at' => now()
             ]);
 
@@ -546,6 +547,14 @@ class OrderController extends Controller
             ,
         ]);
         return redirect()->route('pay.result',['code'=>encrypt( $order->code)]);
+    }
+
+    // دریافت مرچنت درگاه زیبال از تنظیمات پنل ادمین (در صورت خالی بودن، از .env خوانده می‌شود)
+    protected function zibalMerchant(): string
+    {
+        $gateway = PaymentGateway::query()->first();
+
+        return $gateway?->merchant ?: env('ZIBAL_MERCHANT_ID', 'zibal');
     }
 
     public function payResult($code)

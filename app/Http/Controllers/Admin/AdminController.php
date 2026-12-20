@@ -185,6 +185,7 @@ class AdminController extends Controller
     {
         $data=$request->validate([
             'is_active'=>'boolean',
+            'merchant'=>'nullable|string|max:100',
         ]);
         $gateway->update($data);
 
